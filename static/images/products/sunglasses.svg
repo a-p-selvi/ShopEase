@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 320" width="400" height="320">
+  <rect width="400" height="320" fill="#e2e8f0" rx="12"/>
+  <path d="M85 135 h90 a20 20 0 0 1 20 20 v20 a35 35 0 0 1 -35 35 h-40 a35 35 0 0 1 -35 -35 z M205 135 h90 v40 a35 35 0 0 1 -35 35 h-40 a35 35 0 0 1 -35 -35 v-20 a20 20 0 0 1 20 -20 z M175 145 h30 v12 h-30 z" fill="#0f172a" opacity="0.9"/>
+  <text x="200" y="290" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="600" fill="#0f172a">Sunglasses</text>
+</svg>

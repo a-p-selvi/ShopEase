@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 320" width="400" height="320">
+  <rect width="400" height="320" fill="#fef9c3" rx="12"/>
+  <path d="M165 80 h70 l30 55 h-130 z M192 135 h16 v95 h-16 z M140 230 h120 v18 h-120 z" fill="#ca8a04" opacity="0.9"/>
+  <text x="200" y="290" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="600" fill="#ca8a04">Desk Lamp</text>
+</svg>

@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Order Confirmed – ShopEase{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container">
+    <div class="card-box" style="max-width:650px; margin:0 auto; text-align:center;">
+      <i class="fa-solid fa-circle-check" style="font-size:3.5rem; color:var(--success); margin-bottom:1rem;"></i>
+      <h1>Thank You for Your Order!</h1>
+      <p style="margin:0.75rem 0; color:var(--muted);">Your order has been placed successfully and is being processed.</p>
+      <p style="font-size:1.15rem; margin:1rem 0;">
+        Order ID: <strong style="color:var(--primary);">{{ order.order_id }}</strong>
+      </p>
+      <p>Payment Method: <strong>{{ order.payment_method }}</strong> | Status: <strong>{{ order.status }}</strong></p>
+      <p style="font-size:1.2rem; margin:1rem 0;">Total Amount: <strong>₹{{ order.total_amount }}</strong></p>
+
+      <div style="display:flex; justify-content:center; gap:1rem; margin-top:2rem; flex-wrap:wrap;">
+        <a href="{% url 'store:order_detail' order.order_id %}" class="btn btn-primary">View Order Details</a>
+        <a href="{% url 'store:product_list' %}" class="btn btn-outline">Continue Shopping</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

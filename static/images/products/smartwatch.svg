@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 320" width="400" height="320">
+  <rect width="400" height="320" fill="#ede9fe" rx="12"/>
+  <path d="M165 65 h70 v40 h-70 z M165 215 h70 v40 h-70 z M145 105 h110 a20 20 0 0 1 20 20 v70 a20 20 0 0 1 -20 20 h-110 a20 20 0 0 1 -20 -20 v-70 a20 20 0 0 1 20 -20 z" fill="#7c3aed" opacity="0.9"/>
+  <text x="200" y="290" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="600" fill="#7c3aed">Smart Watch</text>
+</svg>

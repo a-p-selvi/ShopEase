@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block title %}ShopEase – Home{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div class="container">
+    <h1>Discover Everyday Essentials at ShopEase</h1>
+    <p>Quality electronics, fashion, home & kitchen, and lifestyle accessories delivered straight to your doorstep with Cash on Delivery.</p>
+    <form action="{% url 'store:product_list' %}" method="get" class="hero-search">
+      <input type="text" name="q" placeholder="Search for headphones, jackets, mugs...">
+      <button type="submit" class="btn btn-outline" style="background:#fff;">Search</button>
+    </form>
+    <a href="{% url 'store:product_list' %}" class="btn btn-outline" style="border-color:#fff; color:#fff;">
+      Shop Now <i class="fa-solid fa-arrow-right"></i>
+    </a>
+  </div>
+</section>
+
+<section class="section" id="categories">
+  <div class="container">
+    <div class="section-header">
+      <h2>Shop by Category</h2>
+      <a href="{% url 'store:product_list' %}" class="btn btn-outline btn-sm">View All</a>
+    </div>
+    <div class="grid-4">
+      {% for cat in categories %}
+        <a href="{{ cat.get_absolute_url }}" class="category-card">
+          <h3>{{ cat.name }}</h3>
+          <p>{{ cat.description|truncatewords:14 }}</p>
+        </a>
+      {% empty %}
+        <p>No categories available yet. Run <code>python manage.py seed_data</code>.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <h2>Featured Products</h2>
+      <a href="{% url 'store:product_list' %}" class="btn btn-outline btn-sm">Browse All Products</a>
+    </div>
+    <div class="grid-4">
+      {% for product in featured_products %}
+        <div class="product-card">
+          <a href="{{ product.get_absolute_url }}">
+            <img src="{{ product.display_image }}" alt="{{ product.name }}">
+          </a>
+          <div class="product-body">
+            <span class="product-category">{{ product.category.name }}</span>
+            <a href="{{ product.get_absolute_url }}" class="product-title">{{ product.name }}</a>
+            <div class="product-price">₹{{ product.price }}</div>
+            {% if product.in_stock %}
+              <span class="stock-badge in-stock">In Stock ({{ product.stock }})</span>
+            {% else %}
+              <span class="stock-badge out-stock">Out of Stock</span>
+            {% endif %}
+            <div class="card-actions">
+              <a href="{{ product.get_absolute_url }}" class="btn btn-outline btn-sm" style="flex:1;">Details</a>
+              {% if product.in_stock %}
+                <form action="{% url 'store:add_to_cart' product.id %}" method="post" style="flex:1;">
+                  {% csrf_token %}
+                  <input type="hidden" name="quantity" value="1">
+                  <button type="submit" class="btn btn-primary btn-sm btn-block">Add to Cart</button>
+                </form>
+              {% else %}
+                <button class="btn btn-sm btn-block" disabled style="flex:1; background:#cbd5e1; color:#475569;">Sold Out</button>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+      {% empty %}
+        <p>No products yet. Run <code>python manage.py seed_data</code> to add sample products.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 320" width="400" height="320">
+  <rect width="400" height="320" fill="#dcfce7" rx="12"/>
+  <path d="M140 105 h120 a25 25 0 0 1 25 25 v100 a20 20 0 0 1 -20 20 h-130 a20 20 0 0 1 -20 -20 v-100 a25 25 0 0 1 25 -25 z M175 80 h50 v25 h-50 z M150 175 h100 v45 h-100 z" fill="#15803d" opacity="0.9"/>
+  <text x="200" y="290" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="600" fill="#15803d">Backpack</text>
+</svg>

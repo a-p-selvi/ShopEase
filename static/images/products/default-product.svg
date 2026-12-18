@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 320" width="400" height="320">
+  <rect width="400" height="320" fill="#eff6ff" rx="12"/>
+  <path d="M130 110 h140 v130 h-140 z M165 110 a35 35 0 0 1 70 0" fill="#2563eb" opacity="0.9"/>
+  <text x="200" y="290" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="600" fill="#2563eb">ShopEase Item</text>
+</svg>

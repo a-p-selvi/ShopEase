@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 320" width="400" height="320">
+  <rect width="400" height="320" fill="#e2e8f0" rx="12"/>
+  <path d="M145 105 h95 l20 125 h-135 z M245 125 h35 a25 25 0 0 1 0 65 h-28 M160 85 h65 v20 h-65 z" fill="#475569" opacity="0.9"/>
+  <text x="200" y="290" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="600" fill="#475569">Electric Kettle</text>
+</svg>

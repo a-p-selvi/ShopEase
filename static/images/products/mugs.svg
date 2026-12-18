@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 320" width="400" height="320">
+  <rect width="400" height="320" fill="#fef3c7" rx="12"/>
+  <path d="M115 115 h110 v105 a20 20 0 0 1 -20 20 h-70 a20 20 0 0 1 -20 -20 z M225 135 h30 a22 22 0 0 1 0 55 h-30" fill="#b45309" opacity="0.9"/>
+  <text x="200" y="290" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="600" fill="#b45309">Mug Set</text>
+</svg>

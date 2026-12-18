@@ -1,0 +1,93 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}ShopEase – Online Shopping Store{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container nav-wrapper">
+      <a href="{% url 'store:home' %}" class="logo">
+        <i class="fa-solid fa-bag-shopping"></i> ShopEase
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="{% url 'store:home' %}">Home</a></li>
+        <li><a href="{% url 'store:product_list' %}">Products</a></li>
+        <li><a href="{% url 'store:home' %}#categories">Categories</a></li>
+        <li>
+          <a href="{% url 'store:cart' %}">
+            <i class="fa-solid fa-cart-shopping"></i> Cart
+            <span class="cart-badge">{{ cart_count }}</span>
+          </a>
+        </li>
+        {% if user.is_authenticated %}
+          <li><a href="{% url 'store:profile' %}"><i class="fa-solid fa-user"></i> {{ user.username }}</a></li>
+          <li><a href="{% url 'store:logout' %}" class="btn btn-outline btn-sm">Logout</a></li>
+        {% else %}
+          <li><a href="{% url 'store:login' %}">Login</a></li>
+          <li><a href="{% url 'store:register' %}" class="btn btn-primary btn-sm">Register</a></li>
+        {% endif %}
+      </ul>
+    </div>
+  </nav>
+
+  <main>
+    {% if messages %}
+      <div class="container alerts">
+        {% for message in messages %}
+          <div class="alert alert-{{ message.tags|default:'info' }}">
+            <span>{{ message }}</span>
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4><i class="fa-solid fa-bag-shopping"></i> ShopEase</h4>
+          <p>Your friendly online store for electronics, fashion, home essentials, and accessories with reliable Cash on Delivery.</p>
+        </div>
+        <div>
+          <h4>Quick Links</h4>
+          <p><a href="{% url 'store:home' %}">Home</a></p>
+          <p><a href="{% url 'store:product_list' %}">All Products</a></p>
+          <p><a href="{% url 'store:cart' %}">Shopping Cart</a></p>
+          <p><a href="{% url 'store:profile' %}">My Orders</a></p>
+        </div>
+        <div>
+          <h4>Contact Us</h4>
+          <p><i class="fa-solid fa-envelope"></i> support@shopease.local</p>
+          <p><i class="fa-solid fa-phone"></i> +91 98765 43210</p>
+          <p><i class="fa-solid fa-location-dot"></i> Tenkasi, Tamil Nadu, India</p>
+        </div>
+        <div>
+          <h4>Follow Us</h4>
+          <p style="display:flex; gap:1rem; font-size:1.3rem;">
+            <a href="#"><i class="fa-brands fa-facebook"></i></a>
+            <a href="#"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#"><i class="fa-brands fa-twitter"></i></a>
+            <a href="#"><i class="fa-brands fa-github"></i></a>
+          </p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        &copy; 2026 ShopEase – CodeAlpha Full Stack Development Internship Task 1.
+      </div>
+    </div>
+  </footer>
+
+  <script src="{% static 'js/main.js' %}"></script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 320" width="400" height="320">
+  <rect width="400" height="320" fill="#ffedd5" rx="12"/>
+  <path d="M100 115 h190 a20 20 0 0 1 20 20 v80 a20 20 0 0 1 -20 20 h-190 a20 20 0 0 1 -20 -20 v-80 a20 20 0 0 1 20 -20 z M225 155 h85 v40 h-85 z" fill="#7c2d12" opacity="0.9"/>
+  <text x="200" y="290" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="600" fill="#7c2d12">Leather Wallet</text>
+</svg>

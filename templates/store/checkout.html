@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Checkout – ShopEase{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container">
+    <h1 style="margin-bottom:1.5rem; color:var(--dark);">Checkout</h1>
+    <div class="two-col">
+      <div class="card-box">
+        <h3 style="margin-bottom:1.25rem; color:var(--dark);">Shipping Details</h3>
+        <form method="post">
+          {% csrf_token %}
+          {% for field in form %}
+            <div class="form-group">
+              <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+              {{ field }}
+              {% if field.errors %}
+                <small style="color:var(--danger);">{{ field.errors|striptags }}</small>
+              {% endif %}
+            </div>
+          {% endfor %}
+
+          <div class="form-group" style="background:#f1f5f9; padding:1rem; border-radius:8px;">
+            <strong>Payment Method:</strong> Cash on Delivery (COD)
+            <div style="font-size:0.85rem; color:var(--muted);">Pay with cash when your order is delivered.</div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block">Place Order (₹{{ cart_total }})</button>
+        </form>
+      </div>
+
+      <div class="card-box" style="height:fit-content;">
+        <h3 style="margin-bottom:1rem; color:var(--dark);">Order Summary</h3>
+        {% for item in cart_items %}
+          <div style="display:flex; justify-content:space-between; margin-bottom:0.65rem; font-size:0.95rem;">
+            <span>{{ item.product.name }} × {{ item.quantity }}</span>
+            <span>₹{{ item.subtotal }}</span>
+          </div>
+        {% endfor %}
+        <hr style="border:none; border-top:1px solid var(--border); margin:1rem 0;">
+        <div style="display:flex; justify-content:space-between; font-size:1.2rem; font-weight:800; color:var(--dark);">
+          <span>Total Amount</span>
+          <span>₹{{ cart_total }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

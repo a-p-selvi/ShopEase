@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block title %}Shopping Cart – ShopEase{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container">
+    <h1 style="margin-bottom:1.5rem; color:var(--dark);">Your Shopping Cart</h1>
+
+    {% if cart_items %}
+      <div class="two-col">
+        <div class="card-box table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Product</th>
+                <th>Price</th>
+                <th>Quantity</th>
+                <th>Subtotal</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for item in cart_items %}
+                <tr>
+                  <td>
+                    <a href="{{ item.product.get_absolute_url }}" style="font-weight:600; color:var(--dark);">
+                      {{ item.product.name }}
+                    </a>
+                    <div style="font-size:0.8rem; color:var(--muted);">Max stock: {{ item.product.stock }}</div>
+                  </td>
+                  <td>₹{{ item.product.price }}</td>
+                  <td>
+                    <form action="{% url 'store:update_cart' item.product.id %}" method="post" style="display:flex; gap:0.4rem; align-items:center;">
+                      {% csrf_token %}
+                      <input type="number" name="quantity" value="{{ item.quantity }}" min="1" max="{{ item.product.stock }}" class="form-control" style="width:72px; padding:0.35rem 0.5rem;">
+                      <button type="submit" class="btn btn-outline btn-sm">Update</button>
+                    </form>
+                  </td>
+                  <td><strong>₹{{ item.subtotal }}</strong></td>
+                  <td>
+                    <form action="{% url 'store:remove_from_cart' item.product.id %}" method="post">
+                      {% csrf_token %}
+                      <button type="submit" class="btn btn-danger btn-sm">
+                        <i class="fa-solid fa-trash"></i>
+                      </button>
+                    </form>
+                  </td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+
+        <div class="card-box" style="height:fit-content;">
+          <h3 style="margin-bottom:1rem; color:var(--dark);">Order Summary</h3>
+          <div style="display:flex; justify-content:space-between; margin-bottom:0.6rem;">
+            <span>Subtotal</span>
+            <span>₹{{ cart_total }}</span>
+          </div>
+          <div style="display:flex; justify-content:space-between; margin-bottom:0.6rem;">
+            <span>Delivery</span>
+            <span style="color:var(--success); font-weight:600;">FREE</span>
+          </div>
+          <hr style="border:none; border-top:1px solid var(--border); margin:1rem 0;">
+          <div style="display:flex; justify-content:space-between; font-size:1.2rem; font-weight:800; color:var(--dark); margin-bottom:1.5rem;">
+            <span>Total</span>
+            <span>₹{{ cart_total }}</span>
+          </div>
+          <a href="{% url 'store:checkout' %}" class="btn btn-primary btn-block">Proceed to Checkout</a>
+          <a href="{% url 'store:product_list' %}" class="btn btn-outline btn-block" style="margin-top:0.65rem;">Continue Shopping</a>
+        </div>
+      </div>
+    {% else %}
+      <div class="card-box" style="text-align:center; padding:3.5rem 1.5rem;">
+        <i class="fa-solid fa-cart-shopping" style="font-size:3rem; color:var(--muted); margin-bottom:1rem;"></i>
+        <h2>Your cart is empty</h2>
+        <p style="margin:0.75rem 0 1.5rem; color:var(--muted);">Looks like you haven't added any items yet.</p>
+        <a href="{% url 'store:product_list' %}" class="btn btn-primary">Start Shopping</a>
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

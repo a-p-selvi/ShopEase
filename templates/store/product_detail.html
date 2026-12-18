@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}{{ product.name }} – ShopEase{% endblock %}
+
+{% block content %}
+<section class="section">
+  <div class="container">
+    <p style="margin-bottom:1.25rem; color:var(--muted);">
+      <a href="{% url 'store:home' %}">Home</a> /
+      <a href="{{ product.category.get_absolute_url }}">{{ product.category.name }}</a> /
+      {{ product.name }}
+    </p>
+
+    <div class="detail-grid">
+      <div>
+        <img src="{{ product.display_image }}" alt="{{ product.name }}">
+      </div>
+      <div>
+        <span class="product-category">{{ product.category.name }}</span>
+        <h1 style="color:var(--dark); margin:0.4rem 0 0.8rem;">{{ product.name }}</h1>
+        <div class="product-price" style="font-size:1.75rem;">₹{{ product.price }}</div>
+
+        {% if product.in_stock %}
+          <span class="stock-badge in-stock">In Stock – {{ product.stock }} available</span>
+        {% else %}
+          <span class="stock-badge out-stock">Currently Out of Stock</span>
+        {% endif %}
+
+        <p style="margin:1rem 0 1.5rem;">{{ product.description }}</p>
+
+        {% if product.in_stock %}
+          <form action="{% url 'store:add_to_cart' product.id %}" method="post" style="display:flex; gap:1rem; align-items:center; flex-wrap:wrap;">
+            {% csrf_token %}
+            <label for="quantity" style="font-weight:600;">Quantity:</label>
+            <input type="number" name="quantity" id="quantity" value="1" min="1" max="{{ product.stock }}" class="form-control" style="width:90px;">
+            <button type="submit" class="btn btn-primary">
+              <i class="fa-solid fa-cart-plus"></i> Add to Cart
+            </button>
+          </form>
+        {% else %}
+          <button class="btn" disabled style="background:#cbd5e1; color:#475569;">Out of Stock</button>
+        {% endif %}
+      </div>
+    </div>
+
+    {% if related_products %}
+      <div style="margin-top:3.5rem;">
+        <h2 style="margin-bottom:1.5rem; color:var(--dark);">Related Products</h2>
+        <div class="grid-4">
+          {% for rel in related_products %}
+            <div class="product-card">
+              <a href="{{ rel.get_absolute_url }}">
+                <img src="{{ rel.display_image }}" alt="{{ rel.name }}">
+              </a>
+              <div class="product-body">
+                <a href="{{ rel.get_absolute_url }}" class="product-title">{{ rel.name }}</a>
+                <div class="product-price">₹{{ rel.price }}</div>
+                <a href="{{ rel.get_absolute_url }}" class="btn btn-outline btn-sm btn-block">View Details</a>
+              </div>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}
